@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最溫暖的三甲英語課</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        .view-section {
+            display: none;
+        }
+        .view-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 font-sans p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-indigo-700 mb-2 flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-700"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                最溫暖的三甲英語課
+            </h1>
+            <p class="text-slate-500">在三甲的英語課，我們一起學習、一起成長，落實這些美好的核心價值。</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 mb-8 bg-white p-1 rounded-2xl md:rounded-full shadow-sm border border-slate-200 max-w-4xl mx-auto">
+            <button id="tab-home" onclick="switchView('home')" class="tab-btn px-4 py-2 rounded-full transition-all bg-indigo-600 text-white shadow-md flex-1 min-w-[100px] text-sm md:text-base font-medium">
+                認識價值
+            </button>
+            <button id="tab-practice" onclick="switchView('practice')" class="tab-btn px-4 py-2 rounded-full transition-all hover:bg-slate-100 flex-1 min-w-[100px] text-sm md:text-base font-medium">
+                實踐指南
+            </button>
+            <button id="tab-judgment" onclick="switchView('judgment')" class="tab-btn px-4 py-2 rounded-full transition-all hover:bg-slate-100 flex-1 min-w-[100px] text-sm md:text-base font-medium">
+                狀況判斷
+            </button>
+            <button id="tab-vote" onclick="switchView('vote')" class="tab-btn px-4 py-2 rounded-full transition-all hover:bg-slate-100 flex-1 min-w-[100px] text-sm md:text-base font-medium">
+                投票首選
+            </button>
+            <button id="tab-results" onclick="switchView('results')" class="tab-btn px-4 py-2 rounded-full transition-all hover:bg-slate-100 flex-1 min-w-[100px] text-sm md:text-base font-medium">
+                投票結果
+            </button>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="bg-white rounded-2xl shadow-xl p-6 md:p-10 border border-slate-100 min-h-[400px]">
+            
+            <!-- View: Home (認識價值) -->
+            <div id="view-home" class="view-section active animate-fadeIn">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-slate-800">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-yellow-500"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.9 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                    三甲的核心價值
+                </h2>
+                <div id="core-values-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Core values will be injected here via JS -->
+                </div>
+                <div class="mt-10 text-center flex flex-wrap justify-center gap-4">
+                    <button onclick="switchView('practice')" class="inline-flex items-center gap-2 bg-teal-600 text-white px-8 py-3 rounded-xl font-semibold hover:bg-teal-700 transition-colors">
+                        查看實踐指南 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                    <button onclick="switchView('judgment')" class="inline-flex items-center gap-2 bg-orange-500 text-white px-8 py-3 rounded-xl font-semibold hover:bg-orange-600 transition-colors">
+                        挑戰狀況判斷 
+                    </button>
+                </div>
+            </div>
+
+            <!-- View: Practice (實踐指南) -->
+            <div id="view-practice" class="view-section animate-fadeIn">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold mb-2 flex items-center justify-center gap-2 text-slate-800">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-teal-500"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        生活與課堂的實踐指南
+                    </h2>
+                    <p class="text-slate-500">不只是口號，讓我們看看具體「怎麼說」與「怎麼做」。</p>
+                </div>
+                
+                <div id="practice-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Practice cards will be injected here -->
+                </div>
+
+                <div class="mt-10 text-center">
+                    <button onclick="switchView('judgment')" class="inline-flex items-center gap-2 bg-indigo-600 text-white px-8 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-colors">
+                        我準備好了！進入狀況判斷 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- View: Judgment (狀況判斷) -->
+            <div id="view-judgment" class="view-section animate-fadeIn">
+                <div id="judgment-quiz-area">
+                    <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-2">
+                        <h2 class="text-2xl font-bold flex items-center gap-2 text-slate-800">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-500"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                            狀況判斷大挑戰
+                        </h2>
+                        <span id="judgment-counter" class="bg-orange-100 text-orange-700 px-4 py-1 rounded-full font-bold text-sm">
+                            第 1 題 / 共 20 題
+                        </span>
+                    </div>
+
+                    <div class="bg-indigo-50 border-2 border-indigo-100 rounded-2xl p-6 md:p-8 text-center mb-8 shadow-sm">
+                        <p class="text-sm font-bold text-indigo-500 mb-2 tracking-widest">情境描述</p>
+                        <p id="judgment-text" class="text-xl md:text-2xl font-medium text-slate-800 leading-relaxed">
+                            <!-- Scenario text -->
+                        </p>
+                    </div>
+
+                    <p class="text-center text-slate-500 mb-4 font-medium">請問這符合哪個核心價值？請選擇：</p>
+
+                    <!-- Options -->
+                    <div id="judgment-options" class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                        <!-- Options injected via JS -->
+                    </div>
+
+                    <!-- Feedback -->
+                    <div id="judgment-feedback" class="hidden mt-6 p-6 rounded-2xl max-w-2xl mx-auto text-center transition-all">
+                        <div id="judgment-feedback-icon" class="flex justify-center mb-2"></div>
+                        <h3 id="judgment-feedback-title" class="text-xl font-bold mb-1"></h3>
+                        <p id="judgment-feedback-desc" class="text-slate-700 font-medium"></p>
+                        <button onclick="nextJudgment()" class="mt-4 bg-slate-800 text-white px-8 py-2 rounded-xl font-bold hover:bg-slate-700 transition-colors shadow-md">
+                            下一題
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Judgment Results Area -->
+                <div id="judgment-results-area" class="hidden text-center py-10">
+                    <div class="inline-block p-6 bg-yellow-100 text-yellow-600 rounded-full mb-4 border-4 border-yellow-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H3z"/><path d="M6 14v-2a4 4 0 1 1 8 0v2"/><path d="M14 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3z"/><path d="M10 21h4"/><path d="M12 2v2"/><path d="m19.07 4.93-1.41 1.41"/><path d="m4.93 4.93 1.41 1.41"/></svg>
+                    </div>
+                    <h3 class="text-3xl font-bold text-slate-800 mb-2">挑戰完成！</h3>
+                    <p class="text-slate-600 text-lg mb-6">你總共答對了 <span id="judgment-final-score" class="text-4xl font-black text-indigo-600 mx-2">0</span> 題 / 20題</p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button onclick="resetJudgment()" class="bg-slate-200 text-slate-700 px-8 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-colors shadow-sm">
+                            再玩一次
+                        </button>
+                        <button onclick="switchView('vote')" class="bg-indigo-600 text-white px-8 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-colors shadow-md">
+                            前往投票首選
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: Vote (心目中首選) -->
+            <div id="view-vote" class="view-section animate-fadeIn">
+                <h2 class="text-2xl font-bold mb-2 flex items-center gap-2 text-slate-800">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-500"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                    我們最想達成的目標
+                </h2>
+                <p class="text-slate-500 mb-4">每人最多可投 3 票，選出我們最想在英語課達成的價值是什麼？</p>
+                <div id="vote-selection-status" class="text-center mb-6 font-bold text-indigo-600 text-lg hidden">請選擇 3 項 (目前已選: 0/3)</div>
+                
+                <!-- Vote Options -->
+                <div id="vote-options" class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <!-- Vote buttons will be injected here -->
+                </div>
+
+                <!-- Student Success Screen (Hidden initially) -->
+                <div id="vote-success" class="space-y-6 hidden max-w-2xl mx-auto text-center py-10">
+                    <div class="inline-block p-5 bg-green-100 text-green-600 rounded-full mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <h3 class="text-3xl font-bold text-slate-800">投票成功！</h3>
+                    <p class="text-slate-600 text-lg">你的寶貴意見已經記錄下來囉。謝謝你的參與！</p>
+                    <div class="pt-8 flex flex-wrap justify-center gap-4">
+                        <button onclick="resetVote()" class="bg-indigo-600 text-white px-8 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-colors shadow-md">
+                            下一位同學投票
+                        </button>
+                        <button onclick="switchView('results')" class="bg-teal-600 text-white px-8 py-3 rounded-xl font-semibold hover:bg-teal-700 transition-colors shadow-md">
+                            瀏覽投票結果
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: Results (投票結果) -->
+            <div id="view-results" class="view-section animate-fadeIn">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-2xl font-bold flex items-center gap-2 text-slate-800">
+                        📊 班級投票結果
+                    </h2>
+                    <span id="results-voter-count" class="bg-indigo-100 text-indigo-800 px-4 py-1 rounded-full font-bold">
+                        總投票人數: 0
+                    </span>
+                </div>
+                
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 mb-8">
+                    <div id="results-bars-container" class="space-y-6">
+                        <!-- Progress bars will be injected here -->
+                    </div>
+                </div>
+
+                <div class="text-center flex justify-center gap-4">
+                    <button onclick="switchView('vote')" class="bg-indigo-600 text-white px-6 py-2 rounded-xl font-semibold hover:bg-indigo-700 transition-colors">
+                        我要投票
+                    </button>
+                    <button onclick="clearAllVotes()" class="bg-slate-200 text-slate-700 px-6 py-2 rounded-xl font-semibold hover:bg-slate-300 transition-colors">
+                        清除所有紀錄
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-8 flex flex-col sm:flex-row justify-center items-center text-slate-400 text-sm gap-4">
+            <p>© 2024 最溫暖的三甲英語課．讓價值落實於生活</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- DATA CONFIGURATION ---
+        const CORE_VALUES = [
+            {
+                id: 'respect',
+                title: '尊重',
+                englishSlogan: 'Be respectful!',
+                description: '看重他人的感受，專心聆聽不打斷。',
+                iconSvg: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 text-pink-500"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+                color: 'bg-pink-50',
+                borderColor: 'border-pink-200',
+                headerBg: 'bg-pink-100',
+                howToSay: '"Thank you for sharing." / "你的想法很棒，不過我有不同的看法..."',
+                howToDo: '同學發表英文演說時，眼睛看著對方並專心聆聽；別人說話時不隨便插嘴。'
+            },
+            {
+                id: 'responsibility',
+                title: '負責',
+                englishSlogan: 'Be responsible!',
+                description: '為自己的學習負責，準備好上課所需。',
+                iconSvg: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 text-blue-500"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2-1 4-2 7-2 2.5 0 4.5 1 6.5 1a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',
+                color: 'bg-blue-50',
+                borderColor: 'border-blue-200',
+                headerBg: 'bg-blue-100',
+                howToSay: '"I will do my homework." / "這是我該負責的部分，我會準時完成。"',
+                howToDo: '上課鐘響前回到座位；確實帶齊英文課本與習作；主動完成老師交代的任務。'
+            },
+            {
+                id: 'cooperation',
+                title: '互助',
+                englishSlogan: 'Be helpful!',
+                description: '互相幫助完成共同目標。',
+                iconSvg: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 text-green-500"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+                color: 'bg-green-50',
+                borderColor: 'border-green-200',
+                headerBg: 'bg-green-100',
+                howToSay: '"Let\'s do it together!" / "你需要幫忙嗎？我們一起找答案吧！"',
+                howToDo: '小組討論時積極參與，不把工作都丟給別人；主動協助遇到困難的同學拼讀單字。'
+            },
+            {
+                id: 'integrity',
+                title: '誠實',
+                englishSlogan: 'Be honest!',
+                description: '誠實面對學習，不懂就問，不欺騙。',
+                iconSvg: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 text-yellow-500"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+                color: 'bg-yellow-50',
+                borderColor: 'border-yellow-200',
+                headerBg: 'bg-yellow-100',
+                howToSay: '"I tell the truth." / "老師，對不起，我忘記寫作業了。" 或 "這份作業是我自己完成的！"',
+                howToDo: '自己用心完成英文習作與測驗，拒絕抄襲他人的答案；不小心犯錯或忘記帶東西時，不編造藉口，真誠說明原因。'
+            },
+            {
+                id: 'courage',
+                title: '勇敢',
+                englishSlogan: 'Be brave!',
+                description: '勇於開口說英文，不怕犯錯。',
+                iconSvg: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 text-orange-500"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+                color: 'bg-orange-50',
+                borderColor: 'border-orange-200',
+                headerBg: 'bg-orange-100',
+                howToSay: '"Can I try?" / "雖然我不確定發音對不對，但我願意試試看！"',
+                howToDo: '上課遇到提問主動舉手發言；不怕發音不標準，勇敢且大聲地唸出英文句子。'
+            },
+            {
+                id: 'gratitude',
+                title: '感恩',
+                englishSlogan: 'Be thankful!',
+                description: '對身邊的人事物表達感謝與珍惜。',
+                iconSvg: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 text-teal-500"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+                color: 'bg-teal-50',
+                borderColor: 'border-teal-200',
+                headerBg: 'bg-teal-100',
+                howToSay: '"Thank you for your help." / "謝謝老師的教導，謝謝同學借我橡皮擦。"',
+                howToDo: '當同學或老師幫助你時，真誠地看著對方道謝；愛惜英語課本與教室的學習設備。'
+            }
+        ];
+
+        // 20題狀況判斷題庫
+        const JUDGMENT_SCENARIOS = [
+            { text: "家弘不小心把同學的水壺打翻了，他主動向同學道歉並幫忙擦乾淨。", correct: "responsibility", wrong: "courage", feedback: "做錯事勇於承擔並善後，這就是負責的表現！" },
+            { text: "老師在上課時用英文問了一個很難的問題，璟鋐不確定答案，但還是舉手嘗試回答。", correct: "courage", wrong: "cooperation", feedback: "不怕犯錯，勇敢開口說，是語言學習最重要的特質喔！" },
+            { text: "亦娜看到同學忘記帶橡皮擦，主動把自己的折一半借給他。", correct: "cooperation", wrong: "respect", feedback: "看到同學有困難主動幫忙，這展現了很棒的互助精神！" },
+            { text: "同學在台上英語演講時結巴了，台下的安得烈沒有笑，反而專心聽他把話說完。", correct: "respect", wrong: "integrity", feedback: "耐心聆聽、不嘲笑他人，是對台上發言者最大的尊重。" },
+            { text: "下課鐘響後，達多主動幫忙把大家的英語習作收齊送到辦公室。", correct: "responsibility", wrong: "gratitude", feedback: "主動完成班級的公共任務，是非常負責任的行為。" },
+            { text: "以樂在走廊撿到100元，立刻交給學務處廣播尋找失主。", correct: "integrity", wrong: "courage", feedback: "拾金不昧、不貪心，是誠實的最佳示範。" },
+            { text: "教室大掃除時，沂柔看到聿宸的區域還沒掃完，主動過去幫忙。", correct: "cooperation", wrong: "respect", feedback: "發揮團隊力量一起完成工作，這就是互助！" },
+            { text: "收到老師發下的外語繪本，聿宸雙手接過並大聲說「Thank you」。", correct: "gratitude", wrong: "responsibility", feedback: "對別人給予的幫助或事物表達謝意，展現了感恩的心。" },
+            { text: "家弘的英文作業有一題不會寫，他忍住不抄同學的，隔天主動去問老師。", correct: "integrity", wrong: "cooperation", feedback: "對自己的學習誠實，不懂就問，比抄襲答案棒多了！" },
+            { text: "班會討論時，璟鋐雖然想玩遊戲，但還是安靜聽完想看電影的同學發言。", correct: "respect", wrong: "courage", feedback: "即使意見不同也願意聆聽，這就是尊重他人的想法。" },
+            { text: "英語話劇表演前亦娜很緊張，但她深呼吸後大聲地唸出了自己的台詞。", correct: "courage", wrong: "gratitude", feedback: "克服恐懼完成任務，展現了無比的勇敢！" },
+            { text: "安得烈每天睡前都會檢查書包，確保明天的英文課本和聯絡簿都有帶齊。", correct: "responsibility", wrong: "respect", feedback: "為自己的學習做好準備，是負責任的好學生。" },
+            { text: "達多借以樂彩色筆，以樂用完歸還時說「謝謝你借我，這幫了我大忙」。", correct: "gratitude", wrong: "responsibility", feedback: "珍惜他人的借用並表達謝意，是很棒的感恩表現。" },
+            { text: "英文闖關遊戲時，沂柔和聿宸互相提醒單字怎麼拼，大家一起通關。", correct: "cooperation", wrong: "integrity", feedback: "團隊合作，為了共同目標一起努力，這就是互助！" },
+            { text: "家弘不小心打破了教室的盆栽，雖然沒人看見，他還是主動去告訴老師。", correct: "integrity", wrong: "respect", feedback: "不說謊、不隱瞞錯誤，這是非常值得稱讚的誠實！" },
+            { text: "遇到外籍老師在校園迷路，璟鋐鼓起勇氣用簡單的英文幫他指路。", correct: "courage", wrong: "responsibility", feedback: "突破語言障礙去幫助別人，真的非常勇敢！" },
+            { text: "分組報告時，亦娜負責查英文單字，她準時在週末把資料傳給組長。", correct: "responsibility", wrong: "gratitude", feedback: "按時完成自己被分配的任務，讓團隊放心，是負責的表現。" },
+            { text: "同學不小心念錯英文單字發音，安得烈沒有嘲笑他，而是耐心地等他念對。", correct: "respect", wrong: "integrity", feedback: "給予他人犯錯的空間與包容，體現了深深的尊重。" },
+            { text: "畢業前夕，達多和以樂一起用英文寫卡片送給教了他們三年的班導師。", correct: "gratitude", wrong: "cooperation", feedback: "對長期的教導表達回饋與感謝，是溫暖的感恩之心。" },
+            { text: "兩個人同時想看同一本英文繪本，沂柔提議：「不然我們一起看吧！」", correct: "cooperation", wrong: "courage", feedback: "願意分享並找出共創雙贏的方法，這是互助與合作的開始。" }
+        ];
+
+        // --- STATE VARIABLES ---
+        let currentView = 'home';
+        // 從瀏覽器 localStorage 讀取紀錄，避免頁面重整資料消失
+        let savedVotes = JSON.parse(localStorage.getItem('classVotes'));
+        let votes = savedVotes || {};
+        if (!savedVotes) {
+            CORE_VALUES.forEach(val => votes[val.id] = 0);
+        }
+        let hasVoted = false;
+        let userSelectedVotes = []; 
+        let totalVoters = parseInt(localStorage.getItem('totalVoters')) || 0;
+
+        // 狀況判斷 State
+        let judgmentIndex = 0;
+        let judgmentScore = 0;
+        let judgmentHasAnswered = false;
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCoreValues();
+            renderVoteOptions();
+            renderPracticeGuide();
+        });
+
+        // --- NAVIGATION LOGIC ---
+        function switchView(viewName) {
+            currentView = viewName;
+            
+            if (viewName === 'results') {
+                renderResults();
+            }
+
+            if (viewName === 'judgment') {
+                if (judgmentIndex === 0) resetJudgment(); // 切換過去時如果是第0題就重置
+            }
+
+            // Update tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-4 py-2 rounded-full transition-all hover:bg-slate-100 flex-1 min-w-[100px] text-sm md:text-base font-medium";
+            });
+            const activeTabBtn = document.getElementById(`tab-${viewName}`);
+            if(activeTabBtn) {
+                activeTabBtn.className = "tab-btn px-4 py-2 rounded-full transition-all bg-indigo-600 text-white shadow-md flex-1 min-w-[100px] text-sm md:text-base font-bold";
+            }
+
+            // Hide all sections and show target
+            document.querySelectorAll('.view-section').forEach(section => {
+                section.classList.remove('active');
+                // Retrigger animation
+                section.style.animation = 'none';
+                section.offsetHeight; 
+                section.style.animation = null; 
+            });
+            document.getElementById(`view-${viewName}`).classList.add('active');
+        }
+
+        // --- VIEW RENDERING ---
+
+        // 1. Home
+        function renderCoreValues() {
+            const container = document.getElementById('core-values-container');
+            container.innerHTML = CORE_VALUES.map(val => `
+                <div class="${val.color} border ${val.borderColor} p-6 rounded-xl transition-transform hover:scale-[1.02] flex flex-col items-center text-center">
+                    <div class="mb-3 p-3 bg-white rounded-full shadow-sm">
+                        ${val.iconSvg}
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-1">${val.title}</h3>
+                    <div class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">${val.englishSlogan}</div>
+                    <p class="text-slate-600 text-sm leading-relaxed">${val.description}</p>
+                </div>
+            `).join('');
+        }
+
+        // 2. Practice Guide
+        function renderPracticeGuide() {
+            const container = document.getElementById('practice-container');
+            container.innerHTML = CORE_VALUES.map(val => `
+                <div class="border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow bg-white flex flex-col">
+                    <div class="${val.headerBg} p-4 flex items-center gap-3 border-b border-slate-200">
+                        <div class="bg-white p-2 rounded-full shadow-sm">
+                            ${val.iconSvg}
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800 leading-tight">${val.title}</h3>
+                            <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">${val.englishSlogan}</span>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 space-y-4">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <h4 class="text-sm font-bold text-slate-500 mb-2 flex items-center gap-1">
+                                💬 怎麼說？ (How to say)
+                            </h4>
+                            <p class="text-slate-700 font-medium leading-relaxed">
+                                ${val.howToSay}
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <h4 class="text-sm font-bold text-slate-500 mb-2 flex items-center gap-1">
+                                🏃‍♂️ 怎麼做？ (How to do)
+                            </h4>
+                            <p class="text-slate-700 font-medium leading-relaxed">
+                                ${val.howToDo}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. Judgment (狀況判斷)
+        function getCoreValueById(id) {
+            return CORE_VALUES.find(v => v.id === id);
+        }
+
+        function renderJudgment() {
+            if (judgmentIndex >= JUDGMENT_SCENARIOS.length) {
+                // 測驗結束
+                document.getElementById('judgment-quiz-area').classList.add('hidden');
+                document.getElementById('judgment-results-area').classList.remove('hidden');
+                document.getElementById('judgment-final-score').textContent = judgmentScore;
+                return;
+            }
+
+            const scenario = JUDGMENT_SCENARIOS[judgmentIndex];
+            document.getElementById('judgment-counter').textContent = `第 ${judgmentIndex + 1} 題 / 共 ${JUDGMENT_SCENARIOS.length} 題`;
+            document.getElementById('judgment-text').textContent = scenario.text;
+
+            const optionsContainer = document.getElementById('judgment-options');
+            
+            // 打亂選項順序，避免正確答案總是在同一邊
+            const options = [scenario.correct, scenario.wrong].sort(() => Math.random() - 0.5);
+
+            optionsContainer.innerHTML = options.map(id => {
+                const val = getCoreValueById(id);
+                return `
+                    <button id="judgment-btn-${id}" onclick="handleJudgmentAnswer('${id}', '${scenario.correct}')" class="flex flex-col items-center justify-center p-6 border-2 border-slate-200 rounded-2xl hover:border-orange-400 hover:bg-orange-50 transition-all bg-white w-full group">
+                        <div class="mb-3 p-4 ${val.headerBg} rounded-full shadow-sm group-hover:scale-110 transition-transform">
+                            ${val.iconSvg}
+                        </div>
+                        <span class="text-xl font-bold text-slate-800">${val.title}</span>
+                        <span class="text-sm text-slate-500 font-medium">${val.englishSlogan}</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('judgment-feedback').classList.add('hidden');
+            judgmentHasAnswered = false;
+        }
+
+        function handleJudgmentAnswer(selectedId, correctId) {
+            if (judgmentHasAnswered) return;
+            judgmentHasAnswered = true;
+
+            const isCorrect = selectedId === correctId;
+            const scenario = JUDGMENT_SCENARIOS[judgmentIndex];
+            const feedbackBox = document.getElementById('judgment-feedback');
+            const feedbackIcon = document.getElementById('judgment-feedback-icon');
+            const feedbackTitle = document.getElementById('judgment-feedback-title');
+            const feedbackDesc = document.getElementById('judgment-feedback-desc');
+
+            // 停用所有按鈕並標示顏色
+            const options = [scenario.correct, scenario.wrong];
+            options.forEach(id => {
+                const btn = document.getElementById(`judgment-btn-${id}`);
+                btn.onclick = null;
+                btn.classList.remove('hover:border-orange-400', 'hover:bg-orange-50');
+                
+                if (id === correctId) {
+                    btn.classList.add('border-green-500', 'bg-green-50', 'ring-2', 'ring-green-200');
+                } else if (id === selectedId && !isCorrect) {
+                    btn.classList.add('border-red-500', 'bg-red-50', 'opacity-80');
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            if (isCorrect) {
+                judgmentScore++;
+                feedbackBox.className = 'mt-6 p-6 rounded-2xl max-w-2xl mx-auto text-center transition-all bg-green-100 border border-green-200 block animate-fadeIn';
+                feedbackIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-600"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`;
+                feedbackTitle.textContent = '答對了！';
+                feedbackTitle.className = 'text-xl font-bold mb-1 text-green-800';
+            } else {
+                feedbackBox.className = 'mt-6 p-6 rounded-2xl max-w-2xl mx-auto text-center transition-all bg-orange-100 border border-orange-200 block animate-fadeIn';
+                feedbackIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-600"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+                feedbackTitle.textContent = '再想一下喔～';
+                feedbackTitle.className = 'text-xl font-bold mb-1 text-orange-800';
+            }
+            
+            feedbackDesc.textContent = scenario.feedback;
+        }
+
+        function nextJudgment() {
+            judgmentIndex++;
+            renderJudgment();
+        }
+
+        function resetJudgment() {
+            judgmentIndex = 0;
+            judgmentScore = 0;
+            judgmentHasAnswered = false;
+            document.getElementById('judgment-quiz-area').classList.remove('hidden');
+            document.getElementById('judgment-results-area').classList.add('hidden');
+            renderJudgment();
+        }
+
+        // 4. Vote
+        function renderVoteOptions() {
+            const statusDiv = document.getElementById('vote-selection-status');
+            statusDiv.classList.remove('hidden');
+            statusDiv.textContent = `請選擇 3 項 (目前已選: ${userSelectedVotes.length}/3)`;
+            
+            const container = document.getElementById('vote-options');
+            container.innerHTML = CORE_VALUES.map(val => {
+                const isSelected = userSelectedVotes.includes(val.id);
+                const isMaxReached = userSelectedVotes.length >= 3;
+                const isDisabled = !isSelected && isMaxReached;
+                
+                let buttonClasses = "group relative flex flex-col items-center p-5 border-2 rounded-2xl transition-all text-center w-full ";
+                if (isSelected) {
+                    buttonClasses += "border-indigo-500 bg-indigo-50 shadow-md ring-2 ring-indigo-200";
+                } else if (isDisabled) {
+                    buttonClasses += "border-slate-100 bg-slate-50 opacity-50 cursor-not-allowed";
+                } else {
+                    buttonClasses += "border-slate-100 bg-white hover:border-indigo-300 hover:bg-indigo-50";
+                }
+
+                return `
+                <button onclick="toggleVoteSelection('${val.id}')" class="${buttonClasses}" ${isDisabled ? 'disabled' : ''}>
+                    <div class="mb-3 p-3 ${isSelected ? 'bg-indigo-100' : 'bg-white'} rounded-full shadow-sm ${!isDisabled && !isSelected ? 'group-hover:scale-110' : ''} transition-transform flex-shrink-0">
+                        ${val.iconSvg}
+                    </div>
+                    <span class="text-base md:text-lg font-bold text-slate-800">${val.title}</span>
+                    <p class="text-xs text-slate-500 mt-2 leading-relaxed px-1">${val.description}</p>
+                    ${isSelected ? '<div class="absolute top-3 right-3 text-indigo-600"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>' : ''}
+                </button>
+                `;
+            }).join('') + `
+                <div class="col-span-2 md:col-span-3 text-center mt-6">
+                    <button onclick="submitVotes()" class="bg-indigo-600 text-white px-10 py-3 rounded-xl font-bold shadow-lg transition-all ${userSelectedVotes.length > 0 ? 'hover:bg-indigo-700 animate-pulse' : 'opacity-50 cursor-not-allowed'}" ${userSelectedVotes.length === 0 ? 'disabled' : ''}>
+                        送出投票 (${userSelectedVotes.length}/3)
+                    </button>
+                </div>
+            `;
+        }
+
+        function toggleVoteSelection(id) {
+            if (userSelectedVotes.includes(id)) {
+                userSelectedVotes = userSelectedVotes.filter(v => v !== id);
+            } else {
+                if (userSelectedVotes.length < 3) {
+                    userSelectedVotes.push(id);
+                }
+            }
+            renderVoteOptions(); 
+        }
+
+        function submitVotes() {
+            if (userSelectedVotes.length === 0) return;
+            
+            userSelectedVotes.forEach(id => {
+                votes[id] += 1;
+            });
+            totalVoters += 1;
+
+            localStorage.setItem('classVotes', JSON.stringify(votes));
+            localStorage.setItem('totalVoters', totalVoters);
+            
+            hasVoted = true;
+            document.getElementById('vote-options').classList.add('hidden');
+            document.getElementById('vote-selection-status').classList.add('hidden');
+            document.getElementById('vote-success').classList.remove('hidden');
+        }
+
+        function resetVote() {
+            hasVoted = false;
+            userSelectedVotes = []; 
+            document.getElementById('vote-options').classList.remove('hidden');
+            document.getElementById('vote-selection-status').classList.remove('hidden');
+            document.getElementById('vote-success').classList.add('hidden');
+            renderVoteOptions(); 
+        }
+
+        // 5. Results
+        function renderResults() {
+            document.getElementById('results-voter-count').textContent = `總投票人數: ${totalVoters}`;
+            const container = document.getElementById('results-bars-container');
+            
+            const sortedValues = [...CORE_VALUES].sort((a, b) => votes[b.id] - votes[a.id]);
+
+            container.innerHTML = sortedValues.map(val => {
+                const percentage = totalVoters === 0 ? 0 : Math.round((votes[val.id] / totalVoters) * 100);
+                return `
+                    <div class="space-y-2">
+                        <div class="flex justify-between font-bold text-slate-700 text-base md:text-lg">
+                            <span class="flex items-center gap-2">${val.iconSvg.replace('w-7 h-7', 'w-5 h-5')} ${val.title}</span>
+                            <span>${votes[val.id]} 票 <span class="text-indigo-500 text-sm">(${percentage}%)</span></span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-4 md:h-5 rounded-full overflow-hidden shadow-inner">
+                            <div class="bg-indigo-500 h-full transition-all duration-1000 relative" style="width: ${percentage}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function clearAllVotes() {
+            if (confirm("確定要清除所有的投票紀錄嗎？這將無法復原！")) {
+                votes = {};
+                CORE_VALUES.forEach(val => votes[val.id] = 0);
+                totalVoters = 0;
+                localStorage.removeItem('classVotes');
+                localStorage.removeItem('totalVoters');
+                renderResults();
+                alert("已清除所有紀錄");
+            }
+        }
+    </script>
+</body>
+</html>
